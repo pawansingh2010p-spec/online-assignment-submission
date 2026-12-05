@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block body %}
+<h3>Submit your assignment</h3>
+<form method="post" enctype="multipart/form-data">
+<input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Student Name<input name="name" required></label>
+<label>Roll Number<input name="roll" required></label>
+<label>Subject<input name="subject" required></label>
+<label>File (pdf, doc, docx, ppt, pptx, zip, txt; max 5 MB)<input type="file" name="file" required></label>
+<button>Submit</button>
+</form>
+{% endblock %}

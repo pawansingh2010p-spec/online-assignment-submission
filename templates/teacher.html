@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+{% if not session.teacher %}
+<h3>Teacher Login</h3>
+<form method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}">
+<label>Password<input type="password" name="password" required></label><button>Login</button></form>
+{% else %}
+<h3>All Submissions ({{ rows|length }})</h3>
+<table><tr><th>Roll</th><th>Name</th><th>Subject</th><th>Time (IST)</th><th>File</th><th>Marks</th></tr>
+{% for r in rows %}<tr><td>{{ r.roll }}</td><td>{{ r.name }}</td><td>{{ r.subject }}</td><td>{{ r.time }}</td>
+<td><a href="{{ url_for('download', sid=r.id) }}">{{ r.filename }}</a></td>
+<td><form method="post" action="{{ url_for('grade', sid=r.id) }}" style="white-space:nowrap">
+<input type="hidden" name="csrf" value="{{ session.csrf }}"><input name="marks" value="{{ r.marks }}"><button>Save</button></form></td></tr>
+{% else %}<tr><td colspan="6">No submissions yet.</td></tr>{% endfor %}</table><br>
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button>Logout</button></form>
+{% endif %}
+{% endblock %}

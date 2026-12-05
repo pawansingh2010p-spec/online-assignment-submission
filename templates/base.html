@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online Assignment Submission</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f2f5fa;color:#1c2433}
+header{background:#0f4c81;color:#fff;padding:16px}header a{color:#fff;margin-right:16px}
+main{max-width:960px;margin:24px auto;padding:0 16px}
+.card{background:#fff;border-radius:10px;padding:20px;box-shadow:0 1px 4px #0002;overflow-x:auto}
+input{display:block;box-sizing:border-box;width:100%;padding:10px;margin:6px 0 14px;border:1px solid #bcc5d3;border-radius:6px}
+button{background:#0f4c81;color:#fff;border:0;border-radius:6px;padding:10px 18px;cursor:pointer}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #dde3ec;padding:8px;text-align:left}
+td input{width:70px;display:inline-block;margin:0 6px 0 0}
+.msg{background:#e3f6e8;padding:10px;border-radius:6px}
+</style>
+</head>
+<body>
+<header><h2>Online Assignment Submission</h2><a href="/">Student</a><a href="/teacher">Teacher</a></header>
+<main>
+{% for m in get_flashed_messages() %}<p class="msg">{{ m }}</p>{% endfor %}
+<div class="card">{% block body %}{% endblock %}</div>
+</main>
+</body>
+</html>

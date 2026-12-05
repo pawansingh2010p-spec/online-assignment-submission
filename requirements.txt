@@ -1,0 +1,4 @@
+Flask>=3.0
+gunicorn
+azure-storage-blob>=12
+azure-data-tables>=12
